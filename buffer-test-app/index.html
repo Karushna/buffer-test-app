@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Buffer Quick Post</title>
+</head>
+<body>
+  <h2>Post to Buffer 🚀</h2>
+
+  <textarea id="text" rows="5" cols="40" placeholder="Write something..."></textarea>
+  <br><br>
+
+  <button onclick="sendPost()">Post Now</button>
+
+  <script>
+    async function sendPost() {
+      const text = document.getElementById("text").value;
+
+      try {
+        const res = await fetch("http://localhost:3000/post", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ text })
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          alert("✅ Posted successfully!");
+        } else {
+          alert("❌ Error: " + JSON.stringify(data.error));
+        }
+
+      } catch (err) {
+        alert("❌ Network error");
+      }
+    }
+  </script>
+</body>
+</html>
